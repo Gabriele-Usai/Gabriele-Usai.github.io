@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plain-English finance assistant for the CFO · Gabriele Usai</title>
+<meta name="description" content="Case study: a live finance dashboard for the CFO that answers plain-English questions from governed data and quotes its sources.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💼</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="portfolio.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="bar">
+    <a class="back" href="./">← Portfolio</a>
+    <button class="btn" id="toggle-all" type="button">Expand all</button>
+  </div>
+
+  <!-- ===== HEADER ===== -->
+  <header class="head">
+    <p class="tags">AI product · Finance · Data governance</p>
+    <h1>Plain-English finance assistant for the CFO</h1>
+    <p class="meta">Nov – Dec 2026 · Designer and builder, working with Claude as a pair programmer</p>
+    <p class="lede">A live dashboard built for the CFO. It opens with the key numbers loaded, answers finance questions typed in plain English from the company’s governed data, and quotes the monthly review decks word for word, with page numbers.</p>
+  </header>
+
+  <!-- ===== KPI STRIP ===== -->
+  <div class="kpis">
+    <div class="kpi"><b>70+</b><span>test questions read correctly across every finance area</span></div>
+    <div class="kpi"><b>~2 s</b><span>for each home tile to load live</span></div>
+    <div class="kpi"><b>17</b><span>parameterized, read-only live queries</span></div>
+    <div class="kpi"><b>~1,500 lines</b><span>of reporting rules gathered into one rulebook</span></div>
+  </div>
+
+  <p class="pitch"><strong>The 30-second version</strong>The first version was a chat assistant. Every question started from zero, it was slow, and the same question could get different answers. I rebuilt it as a live dashboard: the numbers are ready when the CFO opens it, any plain-English question is turned into a governed, read-only query, and every reason for a number is quoted from a source, never made up.</p>
+
+  <div class="sections">
+
+    <!-- ===== 1. BEFORE AND AFTER ===== -->
+    <details class="sec" id="before-after" open>
+      <summary><span class="n">1</span><span class="st">Before and after<span class="ss">From a chat that started from zero to a live dashboard</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></summary>
+      <div class="sb">
+        <div class="tabs">
+          <div class="tablist"><button data-tab="v1">Version 1: chat</button><button data-tab="v2">Version 2: dashboard</button></div>
+          <div data-panel="v1">
+            <ol class="flow">
+              <li>CFO types a question</li>
+              <li>AI reads its instructions again</li>
+              <li>Picks a skill and a source</li>
+              <li>Writes an answer</li>
+              <li class="bad">Slow, and answers vary</li>
+            </ol>
+            <ul>
+              <li>Nothing ready when she opened it</li>
+              <li>The same question could get different answers</li>
+            </ul>
+          </div>
+          <div data-panel="v2">
+            <ol class="flow">
+              <li>Dashboard opens with numbers loaded</li>
+              <li>CFO asks in plain English</li>
+              <li>Question read into filters</li>
+              <li>Live, read-only queries</li>
+              <li class="good">Answer card with sources quoted</li>
+            </ol>
+            <ul>
+              <li>Same rules applied the same way every time</li>
+              <li>Reasons quoted from the review decks, with page numbers</li>
+              <li>Answers in seconds, in words a CFO reads at a glance</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <!-- ===== 2. HOW IT WORKS ===== -->
+    <details class="sec" id="how-it-works">
+      <summary><span class="n">2</span><span class="st">How it works<span class="ss">From a question to an answer card</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></summary>
+      <div class="sb">
+        <ol class="flow">
+          <li>Question typed, or a tile tapped</li>
+          <li class="hi">Question reader (rule-based, in the page)</li>
+          <li>Filters set, each checked against a rule</li>
+          <li>Live queries: finance data warehouse and document library</li>
+          <li>Loaders turn results into rows</li>
+          <li class="good">Answer card: numbers, commentary, chart, sources</li>
+        </ol>
+        <h3>Three design choices</h3>
+        <ul>
+          <li><b>No AI model inside the page.</b> The page can’t call a model, so I wrote a rule-based reader that turns plain English into a measure, a breakdown, a period and filters. Answers come only from live data, never from a model’s guess.</li>
+          <li><b>Every viewer’s own access.</b> Queries run with the viewer’s own permissions, so the data’s security rules apply on their own.</li>
+          <li><b>Every input is checked.</b> Each filter has a rule (a list of allowed values, a pattern or a number range), so nothing outside the rules can be sent to the data.</li>
+        </ul>
+      </div>
+    </details>
+
+    <!-- ===== 3. DASHBOARD TOUR ===== -->
+    <details class="sec" id="dashboard">
+      <summary><span class="n">3</span><span class="st">Dashboard tour<span class="ss">The layout, and how a question is read</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></summary>
+      <div class="sb">
+        <h3>Home screen (a schematic, with no real data)</h3>
+        <div class="wire" role="img" aria-label="Schematic of the dashboard home screen: greeting and ask bar, four action buttons, four tiles against plan, three tiles on customers, and a chat history sidebar.">
+          <div class="row c2">
+            <div class="box"><b>Good morning · data as of today</b>Ask bar: “How can I help you today?”</div>
+            <div class="box"><b>Chat history</b>Newest first, by day</div>
+          </div>
+          <div class="row c4">
+            <div class="box">Finance data</div><div class="box">New AI product</div><div class="box">Monthly reviews</div><div class="box">Catch me up</div>
+          </div>
+          <div class="lbl">AGAINST PLAN</div>
+          <div class="row c4">
+            <div class="box"><b>Bookings</b>vs budget · vs last year</div>
+            <div class="box"><b>Revenue</b>vs budget · vs last year</div>
+            <div class="box"><b>Adj. EBITDA outlook</b>vs budget</div>
+            <div class="box"><b>Open pipeline</b>by stage</div>
+          </div>
+          <div class="lbl">CUSTOMERS AND PRODUCT</div>
+          <div class="row c3">
+            <div class="box"><b>Net retention</b>vs last year</div>
+            <div class="box"><b>NPS</b>vs last year</div>
+            <div class="box"><b>New AI product</b>adoption</div>
+          </div>
+        </div>
+        <p class="note">Every tile has the same structure: a label, a big number, status against plan, a last-year comparison, one line of context and a link to the detail.</p>
+
+        <h3>How a question is read</h3>
+        <div class="tabs">
+          <div class="tablist">
+            <button data-tab="q1">Bookings by region</button><button data-tab="q2">EBITDA vs budget</button><button data-tab="q3">Monthly review</button><button data-tab="q4">Data that doesn’t exist</button>
+          </div>
+          <div data-panel="q1">
+            <p class="q">“Bookings by region this year”</p>
+            <div class="pills"><span class="pill"><i>Measure</i>Bookings</span><span class="pill"><i>Breakdown</i>Region</span><span class="pill"><i>Period</i>This year</span><span class="pill"><i>Compare</i>Budget</span></div>
+          </div>
+          <div data-panel="q2">
+            <p class="q">“EBITDA vs budget in Q3”</p>
+            <div class="pills"><span class="pill"><i>Measure</i>Adj. EBITDA (P&amp;L line)</span><span class="pill"><i>Breakdown</i>Month</span><span class="pill"><i>Period</i>July – September</span><span class="pill"><i>Compare</i>Budget</span></div>
+          </div>
+          <div data-panel="q3">
+            <p class="q">“What did the latest operating review say about margin?”</p>
+            <div class="pills"><span class="pill"><i>Source</i>Newest monthly review deck</span><span class="pill"><i>Topic</i>Margin</span><span class="pill"><i>Also shows</i>P&amp;L for that month</span></div>
+            <p>Every point that mentions margin is quoted whole, with its page and slide title, and shown first because it is what was asked.</p>
+          </div>
+          <div data-panel="q4">
+            <p class="q">“What is the conversion rate for the new AI product?”</p>
+            <div class="pills"><span class="pill"><i>Result</i>Not in the data yet</span><span class="pill"><i>Shows instead</i>Nearest real figures</span></div>
+            <p>The assistant says the figure isn’t available and estimates nothing.</p>
+          </div>
+        </div>
+        <p class="note">If a question is misread, removable filter pills and an “Adjust” panel let the CFO fix it in one click.</p>
+      </div>
+    </details>
+
+    <!-- ===== 4. GUARDRAILS ===== -->
+    <details class="sec" id="guardrails">
+      <summary><span class="n">4</span><span class="st">Guardrails<span class="ss">Why the numbers can be trusted</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></summary>
+      <div class="sb">
+        <ul>
+          <li><b>Never make up a figure or a reason.</b> Reasons come only from text read in that turn, quoted with a page. If no source explains a change, the answer says so.</li>
+          <li><b>Read-only everywhere.</b> Only read queries on the data, and only read tools on documents.</li>
+          <li><b>Each source stays in its lane.</b> Each source is limited to its own folder or table, and anything found elsewhere is dropped.</li>
+          <li><b>One rulebook.</b> Before building, I gathered every reporting rule the dashboard depends on into a single rulebook, each rule with an ID. For example: revenue uses closed months only, and survey scores are averaged, never blended.</li>
+          <li><b>No estimates.</b> Measures that don’t exist in the data yet are listed as unavailable, never estimated.</li>
+        </ul>
+      </div>
+    </details>
+
+    <!-- ===== 5. TESTING ===== -->
+    <details class="sec" id="testing">
+      <summary><span class="n">5</span><span class="st">How I tested it<span class="ss">Nothing published without a test or a live check</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></summary>
+      <div class="sb">
+        <ol class="flow">
+          <li>Reader tests: 70+ plain-English questions</li>
+          <li>Headless page test with sample data</li>
+          <li>Loader tests on real document content</li>
+          <li>Live query checks against the data</li>
+          <li>Visual checks at 4 screen sizes</li>
+          <li class="good">Publish with version pins, then read the self-check</li>
+        </ol>
+        <ul>
+          <li><b>Reader tests:</b> each question checked for how it was read (measure, breakdown, period, filters).</li>
+          <li><b>Headless page test:</b> clicks tiles and buttons, runs the history and catches script errors before anyone sees them.</li>
+          <li><b>Live checks:</b> every changed query is run for real, and new logic is compared with the old on company totals.</li>
+          <li><b>Version pins:</b> a newer edit is never overwritten by mistake.</li>
+        </ul>
+      </div>
+    </details>
+
+    <!-- ===== 6. DESIGN DECISIONS ===== -->
+    <details class="sec" id="design">
+      <summary><span class="n">6</span><span class="st">Design decisions<span class="ss">Each one tied to a Law of UX</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></summary>
+      <div class="sb tbl-wrap">
+        <table class="tbl">
+          <tr><th>Decision</th><th>Principle</th></tr>
+          <tr><td>Tiles in two labelled groups (4 and 3), never a lone tile on its own row</td><td>Common region, proximity, Miller’s law</td></tr>
+          <tr><td>Every tile has the same structure</td><td>Similarity, Jakob’s law</td></tr>
+          <tr><td>Colour only for status against plan</td><td>Von Restorff effect</td></tr>
+          <tr><td>The whole tile is the button</td><td>Fitts’s law</td></tr>
+          <tr><td>Four action buttons, with menus behind them</td><td>Hick’s law</td></tr>
+          <tr><td>A short written summary opens every answer, built only from the figures</td><td>Cognitive load, Tesler’s law</td></tr>
+          <tr><td>Placeholder shapes while data loads</td><td>Doherty threshold</td></tr>
+          <tr><td>Chat history: newest first, rename, ask again</td><td>Zeigarnik effect, recognition over recall</td></tr>
+          <tr><td>Commentary shown first when the question names a review deck</td><td>Serial-position effect</td></tr>
+        </table>
+      </div>
+    </details>
+
+    <!-- ===== 7. MY ROLE ===== -->
+    <details class="sec" id="my-role">
+      <summary><span class="n">7</span><span class="st">My role<span class="ss">What I owned and what I supported</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></summary>
+      <div class="sb two">
+        <div>
+          <h3>I owned</h3>
+          <ul>
+            <li>The design of version 2 and the home screen</li>
+            <li>The question reader, the live queries and the answer card</li>
+            <li>The rulebook that gathers every reporting rule into one file</li>
+            <li>The test harness and every release</li>
+            <li>The handover to my manager: a before-and-after deck and written notes</li>
+          </ul>
+        </div>
+        <div>
+          <h3>I built on</h3>
+          <ul>
+            <li>The company’s existing reporting rules and definitions, written by the data owners</li>
+            <li>The CFO’s feedback on what she needed to see first</li>
+            <li>Claude as a pair programmer for code and tests</li>
+          </ul>
+        </div>
+      </div>
+    </details>
+
+    <!-- ===== 8. TOOLS ===== -->
+    <details class="sec" id="tools">
+      <summary><span class="n">8</span><span class="st">Tools and stack<span class="ss">Platforms, data and testing</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></summary>
+      <div class="sb tbl-wrap">
+        <table class="tbl">
+          <tr><th>Area</th><th>Tools</th></tr>
+          <tr><td>Build</td><td>Claude (Cowork), Claude Artifacts (dashboard type), HTML, CSS, JavaScript</td></tr>
+          <tr><td>Data</td><td>Snowflake, read-only SQL, through an MCP connector</td></tr>
+          <tr><td>Documents</td><td>Microsoft 365 and SharePoint, through an MCP connector</td></tr>
+          <tr><td>AI rules</td><td>Claude Skills, one combined rulebook in Markdown</td></tr>
+          <tr><td>Testing</td><td>Node.js and jsdom, Python, Playwright</td></tr>
+        </table>
+      </div>
+    </details>
+
+    <!-- ===== 9. CHALLENGES → DECISIONS → IMPACT ===== -->
+    <details class="sec" id="challenges">
+      <summary><span class="n">9</span><span class="st">Challenges, decisions, impact<span class="ss">Open one at a time</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></summary>
+      <div class="sb">
+        <details class="cdi"><summary>The page can’t call an AI model</summary>
+          <div class="cdi-body"><div><b>Decision</b>Write a rule-based reader for plain English, and answer only from live queries.</div><div class="imp"><b>Impact</b>The same question gets the same answer every time, and no number is guessed.</div></div></details>
+        <details class="cdi"><summary>The reporting rules were spread across many separate skills</summary>
+          <div class="cdi-body"><div><b>Decision</b>Gather every rule the dashboard needs into one rulebook (about 1,500 lines), each rule with an ID.</div><div class="imp"><b>Impact</b>Definitions are applied the same way in every answer, and each one can be traced to its rule.</div></div></details>
+        <details class="cdi"><summary>A live check found a pipeline figure that was too low</summary>
+          <div class="cdi-body"><div><b>Decision</b>Compare the query with the official reporting rule, and widen it to every expected close date.</div><div class="imp"><b>Impact</b>The error was fixed before it reached the CFO.</div></div></details>
+        <details class="cdi"><summary>Document search missed the newest review deck</summary>
+          <div class="cdi-body"><div><b>Decision</b>List the folder directly and pick the newest file, instead of trusting search order.</div><div class="imp"><b>Impact</b>Commentary always comes from the latest deck.</div></div></details>
+        <details class="cdi"><summary>The page hit its size limit</summary>
+          <div class="cdi-body"><div><b>Decision</b>Retire six duplicated legacy cards and slim the stored copy, instead of squeezing new features in.</div><div class="imp"><b>Impact</b>Freed about 23 KB for the redesigned home screen.</div></div></details>
+        <details class="cdi"><summary>Questions asked for data that doesn’t exist yet</summary>
+          <div class="cdi-body"><div><b>Decision</b>Keep a list of measures that aren’t available, and show the nearest real figures instead.</div><div class="imp"><b>Impact</b>The assistant never estimates a number it can’t source.</div></div></details>
+      </div>
+    </details>
+
+    <!-- ===== 10. RESULTS ===== -->
+    <details class="sec" id="results">
+      <summary><span class="n">10</span><span class="st">Results<span class="ss">What changed, and what isn’t measured yet</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></summary>
+      <div class="sb">
+        <ul>
+          <li>One place for the CFO’s core questions: bookings, revenue, P&amp;L, retention, customer satisfaction, product usage, balance sheet and monthly review commentary. All of it live and cited.</li>
+          <li>70+ plain-English test questions read correctly across every finance area, with the misreads found and fixed.</li>
+          <li>Errors caught before they reached the CFO, including the pipeline figure and the missing newest deck.</li>
+          <li>Home tiles load live in about 2 seconds each.</li>
+          <li><b>Not yet measured:</b> questions asked per week, time to answer compared with asking an analyst, and fewer ad-hoc requests to the finance team. The chat history gives a natural usage log to measure this.</li>
+        </ul>
+        <!-- DRAFT: Gabriele to edit -->
+        <h3>What I’d do differently</h3>
+        <p>Gather the reporting rules into one rulebook at the start, before building answers on top of separate skills. Check queries against the official reporting rules earlier, so an error like the low pipeline figure is caught sooner. Start measuring usage from day one, since questions per week and time to answer aren’t tracked yet.</p>
+      </div>
+    </details>
+
+    <!-- ===== 11. WALK ME THROUGH IT ===== -->
+    <details class="sec" id="walk">
+      <summary><span class="n">11</span><span class="st">Walk me through it<span class="ss">Interview questions and where to look</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></summary>
+      <div class="sb tbl-wrap">
+        <table class="tbl walk">
+          <tr><th>If you’re asking…</th><th>Open</th></tr>
+          <tr><td>“How do you make sure AI output is accurate?”</td><td><a href="#guardrails">Guardrails</a></td></tr>
+          <tr><td>“How do you test AI tools?”</td><td><a href="#testing">How I tested it</a></td></tr>
+          <tr><td>“How did you work with an executive user?”</td><td><a href="#dashboard">Dashboard tour</a></td></tr>
+          <tr><td>“How do you make design decisions?”</td><td><a href="#design">Design decisions</a></td></tr>
+          <tr><td>“Tell me about a challenge.”</td><td><a href="#challenges">Challenges, decisions, impact</a></td></tr>
+        </table>
+      </div>
+    </details>
+
+  </div>
+
+  <nav class="next" aria-label="More projects">
+    <a href="ai-spend-limit-workflow.html">← Previous: AI spend-limit workflow</a>
+    <a href="ai-build-sprint.html">Next: AI build sprint →</a>
+  </nav>
+
+  <footer>Written from my own project notes. Company figures, names, data sources and internal systems are left out on purpose. The home screen is a schematic, not a screenshot. © 2027 Gabriele Usai</footer>
+</div>
+<script src="portfolio.js"></script>
+</body>
+</html>

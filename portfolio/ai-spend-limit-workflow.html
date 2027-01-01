@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Self-service AI spend-limit workflow · Gabriele Usai</title>
+<meta name="description" content="Case study: a company-wide workflow that routes AI usage-limit requests for approval, applies them by API and resets them every month.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💼</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="portfolio.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="bar">
+    <a class="back" href="./">← Portfolio</a>
+    <button class="btn" id="toggle-all" type="button">Expand all</button>
+  </div>
+
+  <!-- ===== HEADER: title, tags, one-line summary ===== -->
+  <header class="head">
+    <p class="tags">Automation · AI operations · Governance</p>
+    <h1>Self-service AI spend-limit workflow</h1>
+    <p class="meta">Nov – Dec 2026 · Co-lead, with a colleague from AI Operations</p>
+    <p class="lede">A company-wide workflow that lets any employee ask for more AI usage, sends the request to the right approver, applies the new limit through the AI platform’s API, and resets temporary increases every month.</p>
+  </header>
+
+  <!-- ===== KPI STRIP: four numbers ===== -->
+  <div class="kpis">
+    <div class="kpi"><b>~3 weeks</b><span>kickoff to production</span></div>
+    <div class="kpi"><b>1 week early</b><span>vs the VP’s launch date</span></div>
+    <div class="kpi"><b>62</b><span>automated tests before go-live</span></div>
+    <div class="kpi"><b>All employees</b><span>launched company-wide</span></div>
+  </div>
+
+  <p class="pitch"><strong>The 30-second version</strong>Every employee had a monthly AI spend limit. When someone ran out, they messaged leadership, an amount was picked by hand, nothing was recorded, and increases never went back down. I co-led a self-service workflow that turns this into a two-minute request, a one-minute approval and an automatic change, with an audit trail and a monthly reset.</p>
+
+  <div class="sections">
+
+    <!-- ===== 1. BEFORE AND AFTER ===== -->
+    <details class="sec" id="before-after" open>
+      <summary><span class="n">1</span><span class="st">Before and after<span class="ss">What changed for employees and for Finance</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></summary>
+      <div class="sb">
+        <div class="tabs">
+          <div class="tablist"><button data-tab="before">Before</button><button data-tab="after">After</button></div>
+          <div data-panel="before">
+            <ol class="flow">
+              <li>Employee hits the limit</li>
+              <li>Messages a VP or admin directly</li>
+              <li>Amount picked case by case</li>
+              <li>Applied by hand</li>
+              <li class="bad">Never reset, so it quietly becomes permanent</li>
+            </ol>
+            <ul>
+              <li>No rules on who approves or how much</li>
+              <li>No record of why an increase was given</li>
+              <li>No reset, and no cost context for Finance</li>
+            </ul>
+          </div>
+          <div data-panel="after">
+            <ol class="flow">
+              <li>Employee makes a 2-minute request</li>
+              <li>Routed to the nearest Director</li>
+              <li>Approved in about a minute</li>
+              <li>Applied by API in minutes</li>
+              <li>Logged in the audit ledger</li>
+              <li class="good">Reset on the 1st of the month</li>
+            </ol>
+            <ul>
+              <li>Clear approval rules and a company cap</li>
+              <li>One ledger row for every change, including failures</li>
+              <li>Temporary increases expire on their own</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <!-- ===== 2. HOW A REQUEST FLOWS ===== -->
+    <details class="sec" id="how-it-flows">
+      <summary><span class="n">2</span><span class="st">How a request flows<span class="ss">From the employee’s request to the closed ticket</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></summary>
+      <div class="sb">
+        <ol class="steps">
+          <li><span class="who">Employee</span>Picks an amount and gives a reason in the help desk portal.</li>
+          <li><span class="who">Workflow</span>Builds a one-line summary with current usage and finds the nearest Director.</li>
+          <li><span class="who">Approvers</span>One of three paths, depending on the size of the request:
+            <div class="branches">
+              <div class="branch"><b>Small top-up</b>Auto-approved. No person needed.</div>
+              <div class="branch"><b>Within the company cap</b>The Director approves.</div>
+              <div class="branch"><b>Large, repeat or above the cap</b>The Director plus a second approver.</div>
+            </div>
+          </li>
+          <li><span class="who">Connector</span>Re-checks the approval itself, so an edited ticket field can’t skip a step.</li>
+          <li><span class="who">AI platform API</span>Sets the new limit, then the connector reads it back to confirm.</li>
+          <li><span class="who">Audit ledger</span>One row is written for the change, including failures.</li>
+          <li><span class="who">Workflow</span>Closes the ticket and tags it as resolved by automation.</li>
+        </ol>
+      </div>
+    </details>
+
+    <!-- ===== 3. THE APPROVAL RULES ===== -->
+    <details class="sec" id="approval-rules">
+      <summary><span class="n">3</span><span class="st">The approval rules<span class="ss">How the controls were designed</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></summary>
+      <div class="sb">
+        <div class="merge">Request submitted</div>
+        <div class="down" aria-hidden="true">↓</div>
+        <div class="branches">
+          <div class="branch"><b>Is it a small top-up?</b>Yes: auto-approved.</div>
+          <div class="branch"><b>Normal request within the cap?</b>Yes: Director approves.</div>
+          <div class="branch"><b>Large, second this month, or above the cap?</b>Yes: Director plus a second approval.</div>
+        </div>
+        <div class="down" aria-hidden="true">↓</div>
+        <div class="merge">The connector applies the limit, reads it back, logs it and closes the ticket</div>
+        <div class="down" aria-hidden="true">↓</div>
+        <div class="merge">On the 1st of the month, temporary increases go back to the default</div>
+        <h3>Rules that hold the design together</h3>
+        <ul>
+          <li>Nobody approves their own request.</li>
+          <li>The connector checks the approval again before it changes anything.</li>
+          <li>People with a real need for a higher limit keep it, and are protected from the reset in code.</li>
+        </ul>
+        <p class="note">The exact amounts and thresholds are internal and left out on purpose.</p>
+      </div>
+    </details>
+
+    <!-- ===== 4. TIMELINE ===== -->
+    <details class="sec" id="timeline">
+      <summary><span class="n">4</span><span class="st">Timeline<span class="ss">Kickoff to company-wide launch</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></summary>
+      <div class="sb">
+        <!-- --t is the total number of days shown. Each row: --s = start day, --d = length in days. -->
+        <div class="gantt" style="--t:30">
+          <div class="g-row"><span class="g-label">Finance and IT discovery<small>Nov 2 – 5</small></span><div class="g-track"><span class="g-bar" style="--s:0;--d:4"></span></div></div>
+          <div class="g-row"><span class="g-label">Prototype against a mock API<small>Nov 4 – 5</small></span><div class="g-track"><span class="g-bar" style="--s:2;--d:2"></span></div></div>
+          <div class="g-row"><span class="g-label">Connector v0.1 and 62 tests<small>Nov 5 – 10</small></span><div class="g-track"><span class="g-bar" style="--s:3;--d:6"></span></div></div>
+          <div class="g-row"><span class="g-label">Sandbox build and review<small>Nov 10 – 17</small></span><div class="g-track"><span class="g-bar" style="--s:8;--d:8"></span></div></div>
+          <div class="g-row"><span class="g-label">Change review with IT<small>Nov 18 – 23</small></span><div class="g-track"><span class="g-bar" style="--s:16;--d:6"></span></div></div>
+          <div class="g-row ms"><span class="g-label">Production build, in one day<small>Nov 24</small></span><div class="g-track"><span class="g-bar" style="--s:22;--d:0"></span></div></div>
+          <div class="g-row ms"><span class="g-label">Company-wide launch<small>Dec 1</small></span><div class="g-track"><span class="g-bar" style="--s:29;--d:0"></span></div></div>
+          <div class="g-row axis"><span></span><div class="g-axis"><span>Nov 2</span><span>Nov 16</span><span>Dec 1</span></div></div>
+        </div>
+      </div>
+    </details>
+
+    <!-- ===== 5. MY ROLE ===== -->
+    <details class="sec" id="my-role">
+      <summary><span class="n">5</span><span class="st">My role<span class="ss">What I owned and what I supported</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></summary>
+      <div class="sb two">
+        <div>
+          <h3>I owned</h3>
+          <ul>
+            <li>Finance discovery and the chargeback check</li>
+            <li>The spend-control policy, co-designed: approval rules, cap, defaults and reset</li>
+            <li>A three-month usage analysis, with my co-lead</li>
+            <li>The audit ledger design</li>
+            <li>The connector and the reset job, co-written, plus the full handover package</li>
+            <li>Project management: plan, brief, risks and stakeholder updates</li>
+          </ul>
+        </div>
+        <div>
+          <h3>I supported</h3>
+          <ul>
+            <li>The help desk workflow build, led by my co-lead</li>
+            <li>Hosting, keys and webhooks, run by the sponsor’s IT team</li>
+            <li>Launch communications, run by the help desk owner</li>
+          </ul>
+        </div>
+      </div>
+    </details>
+
+    <!-- ===== 6. TOOLS AND STACK ===== -->
+    <details class="sec" id="tools">
+      <summary><span class="n">6</span><span class="st">Tools and stack<span class="ss">Platforms, APIs and testing</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></summary>
+      <div class="sb tbl-wrap">
+        <table class="tbl">
+          <tr><th>Area</th><th>Tools</th></tr>
+          <tr><td>Workflow</td><td>Jira Service Management, Jira Automation, Jira Assets, Jira REST API</td></tr>
+          <tr><td>AI platform</td><td>Claude Enterprise Spend Limits API, Claude Analytics API</td></tr>
+          <tr><td>Data</td><td>Snowflake, SQL</td></tr>
+          <tr><td>Integration</td><td>Webhooks, a scheduled monthly job, cloud hosting</td></tr>
+          <tr><td>Testing</td><td>Mock APIs, 62 automated tests, boundary tests, dry-run mode</td></tr>
+          <tr><td>AI assistance</td><td>A Claude Project used as an AI project manager</td></tr>
+        </table>
+      </div>
+    </details>
+
+    <!-- ===== 7. CHALLENGES → DECISIONS → IMPACT ===== -->
+    <details class="sec" id="challenges">
+      <summary><span class="n">7</span><span class="st">Challenges, decisions, impact<span class="ss">Open one at a time</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></summary>
+      <div class="sb">
+        <details class="cdi"><summary>No production access, and sandbox refreshes wiped manual changes</summary>
+          <div class="cdi-body"><div><b>Decision</b>Build the workflow side as API scripts instead of by hand.</div><div class="imp"><b>Impact</b>Production was a replay of the same scripts and was built in one day.</div></div></details>
+        <details class="cdi"><summary>The sponsor’s IT team was the only path to go-live</summary>
+          <div class="cdi-body"><div><b>Decision</b>Hand over a finished, tested package (code, README, settings, test cases, rollback note) instead of asking for access.</div><div class="imp"><b>Impact</b>IT could host it without giving interns production access. All 62 tests passed before any live system was touched.</div></div></details>
+        <details class="cdi"><summary>A blanket monthly reset could cut off real heavy users</summary>
+          <div class="cdi-body"><div><b>Decision</b>Run a three-month usage analysis, keep custom limits only for people who use them, protect an exception group in code, and dry-run the reset first.</div><div class="imp"><b>Impact</b>The reset touches only temporary increases.</div></div></details>
+        <details class="cdi"><summary>Approvals could be bypassed or rubber-stamped</summary>
+          <div class="cdi-body"><div><b>Decision</b>The connector re-checks every approval, nobody approves their own request, and approvers see a one-line summary with current usage.</div><div class="imp"><b>Impact</b>Controls hold even if a ticket field is edited, and approvers decide on evidence in about a minute.</div></div></details>
+        <details class="cdi"><summary>Tickets stayed open until month end, so resolution looked slow</summary>
+          <div class="cdi-body"><div><b>Decision</b>Acted on the VP’s review feedback the same day: close the ticket when the limit is applied, and tag it as resolved by automation.</div><div class="imp"><b>Impact</b>IT can now report how fast automation resolves requests.</div></div></details>
+      </div>
+    </details>
+
+    <!-- ===== 8. RESULTS ===== -->
+    <details class="sec" id="results">
+      <summary><span class="n">8</span><span class="st">Results<span class="ss">What changed, and what isn’t measured yet</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></summary>
+      <div class="sb">
+        <ul>
+          <li>About three weeks from kickoff to a working production build, one week before the launch date the VP set.</li>
+          <li>A test request was auto-approved and the new limit appeared in the AI platform right away.</li>
+          <li>Launched to every employee who uses the AI platform.</li>
+          <li>62 automated tests, boundary tests, a dry-run reset and a rollback plan before go-live.</li>
+          <li><b>Not yet measured:</b> request volume, auto-approval rate and time to apply. I’d track these from the ticket and ledger data.</li>
+        </ul>
+        <!-- DRAFT: Gabriele to edit -->
+        <h3>What I’d do differently</h3>
+        <p>Set up tracking for request volume, auto-approval rate and time to apply from launch day, instead of leaving them unmeasured. Plan for having no production access from the start and write the API scripts first, rather than after sandbox refreshes wiped manual changes. Agree earlier on when a ticket counts as resolved, so the VP’s review isn’t the first time it comes up.</p>
+      </div>
+    </details>
+
+    <!-- ===== 9. WALK ME THROUGH IT ===== -->
+    <details class="sec" id="walk">
+      <summary><span class="n">9</span><span class="st">Walk me through it<span class="ss">Interview questions and where to look</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></summary>
+      <div class="sb tbl-wrap">
+        <table class="tbl walk">
+          <tr><th>If you’re asking…</th><th>Open</th></tr>
+          <tr><td>“Tell me about an automation you built.”</td><td><a href="#how-it-flows">How a request flows</a></td></tr>
+          <tr><td>“How do you design controls?”</td><td><a href="#approval-rules">The approval rules</a></td></tr>
+          <tr><td>“How do you work under a tight deadline?”</td><td><a href="#timeline">Timeline</a></td></tr>
+          <tr><td>“Tell me about a challenge.”</td><td><a href="#challenges">Challenges, decisions, impact</a></td></tr>
+        </table>
+      </div>
+    </details>
+
+  </div>
+
+  <nav class="next" aria-label="More projects">
+    <a href="./">← All projects</a>
+    <a href="cfo-finance-assistant.html">Next: Plain-English finance assistant →</a>
+  </nav>
+
+  <footer>Written from my own project notes. Company figures, thresholds, names and internal systems are left out on purpose. © 2027 Gabriele Usai</footer>
+</div>
+<script src="portfolio.js"></script>
+</body>
+</html>
