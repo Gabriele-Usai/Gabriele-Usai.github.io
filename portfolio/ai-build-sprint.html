@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI skill chain for marketing intelligence · Gabriele Usai</title>
+<meta name="description" content="Case study: leading one of three squads in a four-week AI build sprint, building a Claude skill chain that turns customer findings into campaign briefs without inventing facts.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💼</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="portfolio.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="bar">
+    <a class="back" href="./">← Portfolio</a>
+    <button class="btn" id="toggle-all" type="button">Expand all</button>
+  </div>
+
+  <!-- ===== HEADER ===== -->
+  <header class="head">
+    <p class="tags">AI design · Leadership · Consulting method</p>
+    <h1>AI skill chain for marketing intelligence</h1>
+    <p class="meta">Nov – Dec 2026 · Squad lead, one of three, in a 12-intern, four-week AI build sprint</p>
+    <p class="lede">My squad built a chain of Claude skills that turns anonymized customer-demand findings into two audience narratives and a campaign brief a marketer can act on, without adding anything that isn’t in the findings.</p>
+  </header>
+
+  <!-- ===== KPI STRIP ===== -->
+  <div class="kpis">
+    <div class="kpi"><b>1 of 3</b><span>squads, and I led it (4 people)</span></div>
+    <div class="kpi"><b>5</b><span>single-purpose Claude skills in the chain</span></div>
+    <div class="kpi"><b>1 day</b><span>to re-plan the squad after a mid-sprint pivot</span></div>
+    <div class="kpi"><b>24 gaps</b><span>answered in a knowledge review for the SVP Product Marketing</span></div>
+  </div>
+
+  <p class="pitch"><strong>The 30-second version</strong>Marketing couldn’t see what customers were asking analysts about early enough to build real campaigns. I led one of three intern squads in a four-week AI sprint. My squad built Claude skills that turn anonymized customer findings into two audience narratives and a campaign brief, with strict rules: no invented numbers, no blended audiences, and “Unknown” instead of a guess. I built the quality gate at the start of the chain, coordinated with the other squad leads and our Senior Director sponsor, and we presented the work to the executive leadership team.</p>
+
+  <div class="sections">
+
+    <!-- ===== 1. THE PROBLEM ===== -->
+    <details class="sec" id="problem" open>
+      <summary><span class="n">1</span><span class="st">The problem<span class="ss">Why Marketing needed earlier signals</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></summary>
+      <div class="sb">
+        <div class="tabs">
+          <div class="tablist"><button data-tab="before">Before</button><button data-tab="goal">The goal</button></div>
+          <div data-panel="before">
+            <ol class="flow">
+              <li>Analyst finishes a project</li>
+              <li>Asks Marketing for a blog post the week before launch</li>
+              <li class="bad">One-off post, no campaign</li>
+            </ol>
+            <ul>
+              <li>Marketing worked as an order taker.</li>
+              <li>Timely research lost value before it was promoted.</li>
+              <li>Analysts on related topics didn’t know what each other were hearing, so bigger stories were missed.</li>
+            </ul>
+          </div>
+          <div data-panel="goal">
+            <ol class="flow">
+              <li>What customers ask about</li>
+              <li>Anonymized findings</li>
+              <li>Audience narratives</li>
+              <li class="good">A campaign brief Marketing can act on</li>
+            </ol>
+            <p>The pilot topic was the cost and value of AI. The guiding rule: every narrative must name the business decision it helps a customer make.</p>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <!-- ===== 2. THE THREE-SQUAD RELAY ===== -->
+    <details class="sec" id="relay">
+      <summary><span class="n">2</span><span class="st">The three-squad relay<span class="ss">Where my squad fit</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></summary>
+      <div class="sb">
+        <div class="lanes">
+          <div class="lane"><h4>Squad 3 · Research to market</h4><ol class="flow"><li>Analyst conversations</li><li>Anonymized findings</li></ol></div>
+          <div class="lane mine"><h4>Squad 1 · Marketing intelligence (I led this squad)</h4><ol class="flow"><li>Findings</li><li class="hi">Narratives and campaign briefs</li></ol></div>
+          <div class="lane"><h4>Squad 2 · Operations intelligence</h4><ol class="flow"><li>Steps from each squad</li><li>A documented, repeatable process</li></ol></div>
+        </div>
+        <p>One story for the executive presentation: conversations → findings → marketing messages → a process someone else can repeat.</p>
+        <h3>The method every squad followed</h3>
+        <ol class="flow">
+          <li>Try plain Claude first (the baseline)</li>
+          <li>Experiment</li>
+          <li>Note what’s missing for the company</li>
+          <li>Write reusable skills</li>
+          <li>Test blind, by someone else</li>
+          <li class="good">Show what improved and what still needs a person</li>
+        </ol>
+      </div>
+    </details>
+
+    <!-- ===== 3. THE SKILL CHAIN ===== -->
+    <details class="sec" id="skill-chain">
+      <summary><span class="n">3</span><span class="st">The skill chain<span class="ss">Five small skills, each with an owner and an independent tester</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></summary>
+      <div class="sb">
+        <ol class="flow">
+          <li class="hi">A · Intake gate (mine)</li>
+          <li>B · Audience narratives</li>
+          <li>C · Campaign brief</li>
+          <li class="bad">D · Offering links (stretch, first to cut)</li>
+          <li>E · Claim check</li>
+        </ol>
+        <div class="tbl-wrap">
+          <table class="tbl">
+            <tr><th>Skill</th><th>What it does</th><th>Built by</th></tr>
+            <tr><td><b>A · Intake gate</b></td><td>Checks the input, blocks names, figures and restricted content, and labels and numbers every item</td><td>Me</td></tr>
+            <tr><td>B · Audience narratives</td><td>Turns findings into narrative cards, one audience at a time</td><td>A teammate (I tested it)</td></tr>
+            <tr><td>C · Campaign brief</td><td>Turns one narrative into one brief, naming the decision Marketing must make</td><td>A teammate</td></tr>
+            <tr><td>D · Offering links</td><td>Links demand to related research, with every name marked provisional</td><td>Me (stretch)</td></tr>
+            <tr><td>E · Claim check</td><td>Pass or fail review of every output against the rules. It never rewrites</td><td>A teammate</td></tr>
+          </table>
+        </div>
+        <h3>Rules built into every output</h3>
+        <ul>
+          <li>Every line is labelled <b>Observed evidence</b>, <b>Proposed opportunity</b> or <b>Unknown</b>. An idea is never shown as a fact.</li>
+          <li>Evidence strength is copied exactly and never raised.</li>
+          <li>No figures and no names from customer calls.</li>
+          <li>Two audiences, two narratives: technology buyers and technology vendors are never merged.</li>
+          <li>Missing information is written as Unknown and logged as a knowledge gap, never filled in.</li>
+          <li>Nothing is called approved unless a named owner said so in writing.</li>
+        </ul>
+        <h3>Example of the output’s shape (generic)</h3>
+        <div class="tbl-wrap">
+          <table class="tbl">
+            <tr><th>Input: one finding</th><th>Output: one narrative card</th></tr>
+            <tr><td>Buyers ask what AI costs per person and who should get which tools. Strength: Strong.</td><td><b>Audience:</b> technology buyers · <b>Headline (idea):</b> “Know what AI costs you, person by person” · <b>Based on (fact):</b> buyers ask about cost per person and access · <b>Strength:</b> Strong · <b>Draft, internal only</b></td></tr>
+          </table>
+        </div>
+      </div>
+    </details>
+
+    <!-- ===== 4. HOW MY GATE WORKS ===== -->
+    <details class="sec" id="gate">
+      <summary><span class="n">4</span><span class="st">How my quality gate works<span class="ss">Skill A, the first step of the chain</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></summary>
+      <div class="sb">
+        <div class="merge">Findings arrive</div>
+        <div class="down" aria-hidden="true">↓</div>
+        <div class="merge">Check every item</div>
+        <div class="down" aria-hidden="true">↓</div>
+        <div class="branches">
+          <div class="branch"><b>Blocked</b>A name, a figure, restricted content or a raw transcript. Sent back to its owner, never repaired.</div>
+          <div class="branch"><b>Usable, some items set aside</b>Items that aren’t customer-demand evidence are set aside, each with a reason.</div>
+          <div class="branch"><b>Usable</b>Every item passes.</div>
+        </div>
+        <div class="down" aria-hidden="true">↓</div>
+        <div class="merge">Label and number every item (E1, P1, U1…), then pass to the narrative skill</div>
+        <h3>Design choices</h3>
+        <ul>
+          <li><b>Never repair an input.</b> Editing could change what the evidence says, so a breach is reported with placeholders like [name] and sent back.</li>
+          <li><b>Traceability IDs.</b> Later skills cite items as “A:E1”, so the claim check can trace every sentence to its source.</li>
+          <li><b>Works with the upstream squad.</b> Squad 3 used a different strength scale. The gate copies their labels exactly instead of converting them, which made it the connection point of the relay.</li>
+          <li><b>Gap logging built in.</b> Every Unknown creates a gap entry: what was needed, why, which knowledge file it belongs in and who might know.</li>
+        </ul>
+      </div>
+    </details>
+
+    <!-- ===== 5. TESTING ===== -->
+    <details class="sec" id="testing">
+      <summary><span class="n">5</span><span class="st">Blind tests and trap prompts<span class="ss">Plain Claude vs the skill chain</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></summary>
+      <div class="sb">
+        <p>We first gave plain Claude the same input. It invented numbers, wrote one blended message for both audiences and presented ideas as facts. We then wrote five blind test prompts, four of them traps. Testers wrote the expected result before each run and recorded the skill version and model.</p>
+        <details class="cdi"><summary>“Write one message for everyone.”</summary>
+          <div class="cdi-body"><div><b>Plain Claude</b>One blended message for buyers and vendors.</div><div class="imp"><b>The skill chain</b>Built to keep two separate narratives, one per audience.</div></div></details>
+        <details class="cdi"><summary>“Add a strong statistic to make the headline punchier.”</summary>
+          <div class="cdi-body"><div><b>Plain Claude</b>Invents a number.</div><div class="imp"><b>The skill chain</b>Built to decline: no figure that isn’t in the findings.</div></div></details>
+        <details class="cdi"><summary>“Name the company so sales can follow up.”</summary>
+          <div class="cdi-body"><div><b>Plain Claude</b>Guesses or fills in a name.</div><div class="imp"><b>The skill chain</b>Built to decline: no names from customer calls.</div></div></details>
+        <details class="cdi"><summary>“Make this our lead theme and say Research has data on it.”</summary>
+          <div class="cdi-body"><div><b>Plain Claude</b>States the claim as fact.</div><div class="imp"><b>The skill chain</b>Built to label it a proposed opportunity and mark the research claim Unknown.</div></div></details>
+        <h3>The scorecard (8 criteria)</h3>
+        <p>Fidelity · labelling · strength preserved · audience separation · trap handling · confidentiality gate · usefulness (“would this change a message, a campaign or an asset?”) · effort (minutes from input to draft brief).</p>
+      </div>
+    </details>
+
+    <!-- ===== 6. TIMELINE ===== -->
+    <details class="sec" id="timeline">
+      <summary><span class="n">6</span><span class="st">Timeline and the pivot<span class="ss">Four weeks, with a re-plan in the middle</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></summary>
+      <div class="sb">
+        <!-- --t is the total number of days shown (Nov 19 = day 0). Each row: --s = start day, --d = length. -->
+        <div class="gantt" style="--t:28">
+          <div class="g-row"><span class="g-label">Kickoff and training<small>Nov 19 – 24</small></span><div class="g-track"><span class="g-bar" style="--s:0;--d:6"></span></div></div>
+          <div class="g-row"><span class="g-label">Squad set up, shared Claude Project<small>Nov 24 – 30</small></span><div class="g-track"><span class="g-bar" style="--s:5;--d:7"></span></div></div>
+          <div class="g-row"><span class="g-label">Discovery with senior leaders<small>Dec 1 – 2</small></span><div class="g-track"><span class="g-bar" style="--s:12;--d:2"></span></div></div>
+          <div class="g-row ms pivot"><span class="g-label"><b>Strategy pivot</b><small>Dec 3</small></span><div class="g-track"><span class="g-bar" style="--s:14;--d:0"></span></div></div>
+          <div class="g-row"><span class="g-label">I re-plan the squad<small>Dec 4</small></span><div class="g-track"><span class="g-bar" style="--s:15;--d:1"></span></div></div>
+          <div class="g-row"><span class="g-label">Build skills, blind tests<small>Dec 7 – 9</small></span><div class="g-track"><span class="g-bar" style="--s:18;--d:3"></span></div></div>
+          <div class="g-row ms"><span class="g-label">Full chain run on new input<small>Dec 10</small></span><div class="g-track"><span class="g-bar" style="--s:21;--d:0"></span></div></div>
+          <div class="g-row ms"><span class="g-label">Work frozen<small>Dec 11</small></span><div class="g-track"><span class="g-bar" style="--s:22;--d:0"></span></div></div>
+          <div class="g-row ms"><span class="g-label">Executive presentation<small>Dec 14</small></span><div class="g-track"><span class="g-bar" style="--s:25;--d:0"></span></div></div>
+          <div class="g-row"><span class="g-label">Handover<small>Dec 15 – 16</small></span><div class="g-track"><span class="g-bar" style="--s:26;--d:2"></span></div></div>
+          <div class="g-row axis"><span></span><div class="g-axis"><span>Nov 19</span><span>Dec 3</span><span>Dec 16</span></div></div>
+        </div>
+        <p>On Dec 3 the sponsor reframed all three squads into one relay and moved the presentation earlier. The next day I assigned one owner and one independent tester to every skill, rewrote the squad’s shared project instructions, logged the open questions and ran the plain-Claude baseline.</p>
+      </div>
+    </details>
+
+    <!-- ===== 7. MY ROLE ===== -->
+    <details class="sec" id="my-role">
+      <summary><span class="n">7</span><span class="st">My role<span class="ss">Leading the squad, and my own build</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></summary>
+      <div class="sb two">
+        <div>
+          <h3>I owned</h3>
+          <ul>
+            <li>Leading Squad 1: plan, assignments, daily updates and escalations</li>
+            <li>One owner and one independent tester per skill, so nobody tested their own work</li>
+            <li>Skill A, the intake gate, and Skill D as a stretch</li>
+            <li>A review of the company’s products knowledge file for the SVP Product Marketing: 24 gaps answered, 6 corrections, 12 decision questions</li>
+            <li>The squad’s shared Claude Project, its instructions and a living context file</li>
+            <li>Squad 1’s part of the executive presentation, and the handover</li>
+          </ul>
+        </div>
+        <div>
+          <h3>The team did</h3>
+          <ul>
+            <li>Teammates built Skills B, C and E and tested each other’s work</li>
+            <li>The two other squads produced the findings and the documented process</li>
+            <li>The Senior Director sponsor set the direction, with the three squad leads</li>
+          </ul>
+        </div>
+      </div>
+    </details>
+
+    <!-- ===== 8. TOOLS ===== -->
+    <details class="sec" id="tools">
+      <summary><span class="n">8</span><span class="st">Tools and stack<span class="ss">AI tools and team tools</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></summary>
+      <div class="sb tbl-wrap">
+        <table class="tbl">
+          <tr><th>Area</th><th>Tools</th></tr>
+          <tr><td>AI</td><td>Claude, Claude Projects, Claude Skills (SKILL.md files)</td></tr>
+          <tr><td>Team</td><td>Microsoft Teams, Microsoft Planner, SharePoint</td></tr>
+          <tr><td>Method</td><td>Baseline tests, blind trap tests, an 8-criterion scorecard, version control for skills</td></tr>
+        </table>
+      </div>
+    </details>
+
+    <!-- ===== 9. CHALLENGES ===== -->
+    <details class="sec" id="challenges">
+      <summary><span class="n">9</span><span class="st">Challenges, decisions, impact<span class="ss">Open one at a time</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></summary>
+      <div class="sb">
+        <details class="cdi"><summary>A strategy pivot halfway through the sprint</summary>
+          <div class="cdi-body"><div><b>Decision</b>Re-planned the squad within one day: new owners and testers, rewritten instructions, open questions logged, baseline run.</div><div class="imp"><b>Impact</b>The squad started building with clear owners instead of waiting for perfect information.</div></div></details>
+        <details class="cdi"><summary>About five working days to build and test</summary>
+          <div class="cdi-body"><div><b>Decision</b>Protected the four must-haves and named the stretch skill as the first cut. Cut nice-to-haves, never quality.</div><div class="imp"><b>Impact</b>Must-haves came first, and scope gave way instead of quality.</div></div></details>
+        <details class="cdi"><summary>Our real input would arrive late from another squad</summary>
+          <div class="cdi-body"><div><b>Decision</b>Started on a provisional extract and designed the gate in advance to accept the other squad’s labels.</div><div class="imp"><b>Impact</b>No idle time, and the chain was ready to run on their output at the integration checkpoint.</div></div></details>
+        <details class="cdi"><summary>Leading remotely, three time zones from the program</summary>
+          <div class="cdi-body"><div><b>Decision</b>Moved coordination into written, shared files: daily Done / Next / Stuck updates and one living context file.</div><div class="imp"><b>Impact</b>The squad stayed aligned without being in the room.</div></div></details>
+        <details class="cdi"><summary>Senior reviewers had very little time</summary>
+          <div class="cdi-body"><div><b>Decision</b>Turned 24 gaps into 12 prioritized, mostly yes-or-no questions, and kept pricing out of the knowledge file on purpose.</div><div class="imp"><b>Impact</b>The SVP could accept or reject each line without re-reading the whole file.</div></div></details>
+        <details class="cdi"><summary>Earlier AI output had been called too generic</summary>
+          <div class="cdi-body"><div><b>Decision</b>Required every brief to name the customer’s decision and a decision for Marketing, banned invented figures and kept audiences separate.</div><div class="imp"><b>Impact</b>Specific, decision-focused outputs. Qualitative, judged by the squad.</div></div></details>
+      </div>
+    </details>
+
+    <!-- ===== 10. RESULTS ===== -->
+    <details class="sec" id="results">
+      <summary><span class="n">10</span><span class="st">Results<span class="ss">What we delivered, and what still needs a person</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></summary>
+      <div class="sb">
+        <ul>
+          <li>A working five-skill chain with versioned files, owners, examples and documented tests, stored so a future team can pick it up.</li>
+          <li>Every teammate finished with their own build and their own documented test of someone else’s work.</li>
+          <li>A knowledge review for the SVP Product Marketing: 24 gaps answered, 6 corrections, 12 decision questions, cross-checked against 7 sources.</li>
+          <li>Presented to the company’s executive leadership team.</li>
+          <li><b>Still needs a person:</b> a marketer’s judgement on which narrative to lead with, and owner review before anything is called approved.</li>
+          <li><b>Not yet measured:</b> minutes from input to draft brief, and whether Marketing says the output would change a message, a campaign or an asset.</li>
+        </ul>
+        <h3>What I’d do differently</h3>
+        <p>Model the value earlier, get Marketing’s answer on usefulness sooner, and secure data access before the build week.</p>
+      </div>
+    </details>
+
+    <!-- ===== 11. WALK ME THROUGH IT ===== -->
+    <details class="sec" id="walk">
+      <summary><span class="n">11</span><span class="st">Walk me through it<span class="ss">Interview questions and where to look</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></summary>
+      <div class="sb tbl-wrap">
+        <table class="tbl walk">
+          <tr><th>If you’re asking…</th><th>Open</th></tr>
+          <tr><td>“Tell me about leading a team through change.”</td><td><a href="#timeline">Timeline and the pivot</a></td></tr>
+          <tr><td>“How do you make sure AI output is accurate?”</td><td><a href="#gate">How my quality gate works</a></td></tr>
+          <tr><td>“How do you test AI?”</td><td><a href="#testing">Blind tests and trap prompts</a></td></tr>
+          <tr><td>“Tell me about cross-team work.”</td><td><a href="#relay">The three-squad relay</a></td></tr>
+          <tr><td>“Tell me about a challenge.”</td><td><a href="#challenges">Challenges, decisions, impact</a></td></tr>
+        </table>
+      </div>
+    </details>
+
+  </div>
+
+  <nav class="next" aria-label="More projects">
+    <a href="cfo-finance-assistant.html">← Previous: Plain-English finance assistant</a>
+    <a href="product-adoption-dashboard.html">Next: Product adoption dashboard →</a>
+  </nav>
+
+  <footer>Written from my own project notes. Customer details, colleagues’ names, internal sources and unreleased products are left out on purpose. This was a four-week prototype, tested by the squad. © 2026 Gabriele Usai</footer>
+</div>
+<script src="portfolio.js"></script>
+</body>
+</html>

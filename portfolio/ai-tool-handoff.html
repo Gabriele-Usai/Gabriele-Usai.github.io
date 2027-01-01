@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI tool inventory and handoff · Gabriele Usai</title>
+<meta name="description" content="Case study: finding every AI tool built by Finance interns, documenting it and naming a business owner before its builder leaves.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💼</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="portfolio.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="bar">
+    <a class="back" href="./">← Portfolio</a>
+    <button class="btn" id="toggle-all" type="button">Expand all</button>
+  </div>
+
+  <!-- ===== HEADER ===== -->
+  <header class="head">
+    <p class="tags">AI governance · Operations · Stakeholder management</p>
+    <h1>AI tool inventory and handoff</h1>
+    <p class="meta">Nov – Dec 2026 · Owner, asked by my manager</p>
+    <p class="lede">Interns across Finance were building AI tools, but nobody knew what existed, where it ran or who would keep it running after its builder left. I turned that open question into a live inventory, a standard documentation request and a team-owned home for the documents.</p>
+  </header>
+
+  <!-- ===== KPI STRIP ===== -->
+  <div class="kpis">
+    <div class="kpi"><b>12</b><span>AI tools catalogued</span></div>
+    <div class="kpi"><b>7 · 8</b><span>builders · teams</span></div>
+    <div class="kpi"><b>10 of 12</b><span>with a named business owner</span></div>
+    <div class="kpi"><b>19 → 6</b><span>tracker columns, cut to what people use</span></div>
+  </div>
+
+  <p class="pitch"><strong>The 30-second version</strong>Several interns were leaving, and their tools lived on personal laptops and personal accounts. The VP of AI wanted that code under proper governance, which can’t happen if nobody knows a tool exists. I found the builders, sent everyone the same five-question request, logged every answer in a live shared tracker, and moved the documents to a site owned by permanent staff. Ten of the twelve tools now have a named owner, and the two gaps are flagged.</p>
+
+  <div class="sections">
+
+    <!-- ===== 1. BEFORE AND AFTER ===== -->
+    <details class="sec" id="before-after" open>
+      <summary><span class="n">1</span><span class="st">Before and after<span class="ss">From scattered tools to one live list</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></summary>
+      <div class="sb">
+        <div class="tabs">
+          <div class="tablist"><button data-tab="before">Before</button><button data-tab="after">After</button></div>
+          <div data-panel="before">
+            <ol class="flow">
+              <li>An intern builds a tool</li>
+              <li>It lives on a personal laptop or account</li>
+              <li>A team starts to depend on it</li>
+              <li class="bad">The intern leaves and nobody owns it</li>
+            </ol>
+          </div>
+          <div data-panel="after">
+            <ol class="flow">
+              <li>Every tool is in one live tracker</li>
+              <li>Each has a builder, location and status</li>
+              <li>A business owner is named</li>
+              <li class="good">Docs live on a team-owned site</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <!-- ===== 2. THE PROCESS ===== -->
+    <details class="sec" id="process">
+      <summary><span class="n">2</span><span class="st">The handoff process<span class="ss">Repeatable for the next intern cohort</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></summary>
+      <div class="sb">
+        <ol class="flow">
+          <li>Find the builders</li>
+          <li>Send the five-question request</li>
+          <li>Log it in the tracker right away</li>
+          <li>Chase the “Owner to confirm” gaps</li>
+          <li>Move docs to the team site</li>
+          <li class="good">Check each row before the builder’s last day</li>
+        </ol>
+        <h3>The five questions every builder got</h3>
+        <ol>
+          <li>What is it called, and what does it do?</li>
+          <li>Where does it live: files, code, links, and does it run locally or hosted?</li>
+          <li>Is it in use, a prototype or paused?</li>
+          <li>Who uses it today, and who should own it going forward?</li>
+          <li>Is there existing documentation, or a short how-it-works write-up?</li>
+        </ol>
+      </div>
+    </details>
+
+    <!-- ===== 3. THE TRACKER ===== -->
+    <details class="sec" id="tracker">
+      <summary><span class="n">3</span><span class="st">The tracker<span class="ss">Simplified, then made live and shared</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></summary>
+      <div class="sb">
+        <div class="tabs">
+          <div class="tablist"><button data-tab="v1">Version 1</button><button data-tab="v2">Version 2</button></div>
+          <div data-panel="v1">
+            <p>A spreadsheet with <b>19 columns</b>, a read-me, a document index and a summary tab. Thorough, but too heavy to keep up to date.</p>
+          </div>
+          <div data-panel="v2">
+            <p>A live, shared tracker built as a Claude artifact with a database, so everyone sees and edits the same list. Just <b>six fields</b>:</p>
+            <div class="pills"><span class="pill">Project</span><span class="pill">Built by</span><span class="pill">Business owner</span><span class="pill">Used by</span><span class="pill">Location</span><span class="pill">Status</span></div>
+            <p>Status chips double as filters, an “Owner to confirm” filter shows the gaps, and the list exports to CSV.</p>
+          </div>
+        </div>
+        <h3>The 12 tools by status (counts only)</h3>
+        <div class="stack" role="img" aria-label="12 tools: 6 in use, 3 built, 1 paused, 2 to confirm">
+          <span style="--n:6">6 in use</span><span style="--n:3" class="s2">3 built</span><span style="--n:1" class="s3">1</span><span style="--n:2" class="s4">2 ?</span>
+        </div>
+        <p class="note">6 in use · 3 built · 1 paused · 2 owner to confirm. Tool names are left out on purpose.</p>
+      </div>
+    </details>
+
+    <!-- ===== 4. TIMELINE ===== -->
+    <details class="sec" id="timeline">
+      <summary><span class="n">4</span><span class="st">Timeline<span class="ss">About three weeks from first message to team site</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></summary>
+      <div class="sb">
+        <!-- --t = total days shown (Nov 2 = day 0). -->
+        <div class="gantt" style="--t:23">
+          <div class="g-row"><span class="g-label">Discovery: first builders, search for existing docs<small>Nov 2 – 13</small></span><div class="g-track"><span class="g-bar" style="--s:0;--d:12"></span></div></div>
+          <div class="g-row"><span class="g-label">Governance discussion with the VP of AI<small>Nov 9 – 13</small></span><div class="g-track"><span class="g-bar" style="--s:7;--d:5"></span></div></div>
+          <div class="g-row ms"><span class="g-label">Status report to my manager<small>Nov 16</small></span><div class="g-track"><span class="g-bar" style="--s:14;--d:0"></span></div></div>
+          <div class="g-row"><span class="g-label">Tracker built and simplified<small>Nov 16 – 19</small></span><div class="g-track"><span class="g-bar" style="--s:14;--d:4"></span></div></div>
+          <div class="g-row"><span class="g-label">Outreach to every builder<small>Nov 17 – 24</small></span><div class="g-track"><span class="g-bar" style="--s:15;--d:8"></span></div></div>
+          <div class="g-row ms"><span class="g-label">Team-owned documentation site<small>Nov 23</small></span><div class="g-track"><span class="g-bar" style="--s:21;--d:0"></span></div></div>
+          <div class="g-row axis"><span></span><div class="g-axis"><span>Nov 2</span><span>Nov 13</span><span>Nov 24</span></div></div>
+        </div>
+      </div>
+    </details>
+
+    <!-- ===== 5. MY ROLE ===== -->
+    <details class="sec" id="my-role">
+      <summary><span class="n">5</span><span class="st">My role<span class="ss">What I owned and who I worked with</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></summary>
+      <div class="sb two">
+        <div>
+          <h3>I owned</h3>
+          <ul>
+            <li>Turning the ask into a process and a template</li>
+            <li>Both versions of the tracker</li>
+            <li>Outreach and follow-ups with every builder</li>
+            <li>Setting up the team site, owned by permanent staff, not me</li>
+            <li>Status updates and flagged risks to my manager</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Others did</h3>
+          <ul>
+            <li>Each builder documented their own tool</li>
+            <li>Business owners agreed to take ownership</li>
+            <li>The VP of AI set the governance direction</li>
+          </ul>
+        </div>
+      </div>
+    </details>
+
+    <!-- ===== 6. TOOLS ===== -->
+    <details class="sec" id="tools">
+      <summary><span class="n">6</span><span class="st">Tools and stack<span class="ss">Built with AI, no engineering support</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></summary>
+      <div class="sb tbl-wrap">
+        <table class="tbl">
+          <tr><th>Area</th><th>Tools</th></tr>
+          <tr><td>Research</td><td>Claude with Microsoft 365 and GitLab connectors (SharePoint, OneDrive, Teams, Outlook)</td></tr>
+          <tr><td>Tracker</td><td>Excel (version 1), a Claude artifact with a shared database (version 2)</td></tr>
+          <tr><td>Documentation home</td><td>A private SharePoint team site</td></tr>
+          <tr><td>Communication</td><td>Microsoft Teams</td></tr>
+        </table>
+      </div>
+    </details>
+
+    <!-- ===== 7. CHALLENGES ===== -->
+    <details class="sec" id="challenges">
+      <summary><span class="n">7</span><span class="st">Challenges, decisions, impact<span class="ss">Open one at a time</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></summary>
+      <div class="sb">
+        <details class="cdi"><summary>The ask was open-ended</summary>
+          <div class="cdi-body"><div><b>Decision</b>Turn it into one template, one tracker and one home for the documents.</div><div class="imp"><b>Impact</b>A process the next intern cohort can be onboarded into.</div></div></details>
+        <details class="cdi"><summary>The first tracker was too complex to keep up to date</summary>
+          <div class="cdi-body"><div><b>Decision</b>Push back on the complexity and cut it from 19 columns to 6 fields.</div><div class="imp"><b>Impact</b>A tracker people actually update.</div></div></details>
+        <details class="cdi"><summary>Documents lived in personal accounts</summary>
+          <div class="cdi-body"><div><b>Decision</b>Move them to a team site owned by my manager and a permanent employee, not by me.</div><div class="imp"><b>Impact</b>The documentation survives every intern leaving, including me.</div></div></details>
+        <details class="cdi"><summary>Some tools touched sensitive data</summary>
+          <div class="cdi-body"><div><b>Decision</b>Record that a tool exists, but share its documentation only as its owners allow.</div><div class="imp"><b>Impact</b>Full visibility for governance without exposing confidential work.</div></div></details>
+        <details class="cdi"><summary>Some answers were unknown</summary>
+          <div class="cdi-body"><div><b>Decision</b>Write “To confirm” instead of guessing, and filter on it.</div><div class="imp"><b>Impact</b>The two remaining gaps are visible, with who to ask.</div></div></details>
+        <details class="cdi"><summary>I might be missing builders</summary>
+          <div class="cdi-body"><div><b>Decision</b>Ask HR’s AI intern for the full list of current interns.</div><div class="imp"><b>Impact</b>The search covered every team, not just the people I knew.</div></div></details>
+      </div>
+    </details>
+
+    <!-- ===== 8. RESULTS ===== -->
+    <details class="sec" id="results">
+      <summary><span class="n">8</span><span class="st">Results<span class="ss">Visibility, ownership and continuity</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></summary>
+      <div class="sb">
+        <ul>
+          <li><b>Visibility:</b> from no inventory to one live list of 12 AI tools, each with its builder, location and status.</li>
+          <li><b>Ownership:</b> 10 of 12 have a named business owner. The other two are flagged.</li>
+          <li><b>Continuity:</b> handoff paths recorded for departing interns before their last days.</li>
+          <li><b>Governance:</b> the AI team can now see what exists and what needs to move under its controls.</li>
+          <li><b>Still open:</b> a few builders’ lists were still coming in at the time of writing.</li>
+        </ul>
+      </div>
+    </details>
+
+    <!-- ===== 9. WALK ME THROUGH IT ===== -->
+    <details class="sec" id="walk">
+      <summary><span class="n">9</span><span class="st">Walk me through it<span class="ss">Interview questions and where to look</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></summary>
+      <div class="sb tbl-wrap">
+        <table class="tbl walk">
+          <tr><th>If you’re asking…</th><th>Open</th></tr>
+          <tr><td>“Tell me about a vague ask you made concrete.”</td><td><a href="#process">The handoff process</a></td></tr>
+          <tr><td>“How do you think about AI governance?”</td><td><a href="#challenges">Challenges, decisions, impact</a></td></tr>
+          <tr><td>“Tell me about pushing back.”</td><td><a href="#tracker">The tracker</a></td></tr>
+        </table>
+      </div>
+    </details>
+
+  </div>
+
+  <nav class="next" aria-label="More projects">
+    <a href="product-adoption-dashboard.html">← Previous: Product adoption dashboard</a>
+    <a href="ai-show-and-tell.html">Next: AI show and tell series →</a>
+  </nav>
+
+  <footer>Written from my own project notes. Tool names, colleagues’ names and internal sites are left out on purpose. © 2026 Gabriele Usai</footer>
+</div>
+<script src="portfolio.js"></script>
+</body>
+</html>

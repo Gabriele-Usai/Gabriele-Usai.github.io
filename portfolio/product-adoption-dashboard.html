@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Product adoption dashboard · Gabriele Usai</title>
+<meta name="description" content="Case study: a live, governed dashboard that joins bookings, usage, retention and satisfaction for a new AI product, tied out exactly to a weekly executive report.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💼</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="portfolio.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="bar">
+    <a class="back" href="./">← Portfolio</a>
+    <button class="btn" id="toggle-all" type="button">Expand all</button>
+  </div>
+
+  <!-- ===== HEADER ===== -->
+  <header class="head">
+    <p class="tags">Data · Dashboards · Governance</p>
+    <h1>Product adoption dashboard</h1>
+    <p class="meta">Oct – Dec 2026 · Owner and builder</p>
+    <p class="lede">A live dashboard for a newly launched AI product. It joins bookings, pipeline, usage, retention and satisfaction for every account, and it ties out exactly to the weekly report that goes to the executive team and investors.</p>
+  </header>
+
+  <!-- ===== KPI STRIP ===== -->
+  <div class="kpis">
+    <div class="kpi"><b>4 sources</b><span>joined into one view per account</span></div>
+    <div class="kpi"><b>Exact</b><span>tie-out to the weekly executive report</span></div>
+    <div class="kpi"><b>~16</b><span>versions, each from user feedback</span></div>
+    <div class="kpi"><b>20</b><span>test questions in the hand-over test plan</span></div>
+  </div>
+
+  <p class="pitch"><strong>The 30-second version</strong>The product’s data sat in four separate reports, and none of them connected. I mapped the data, wrote a design spec, and built a live dashboard that joins all four by account. When a finance leader started using it to check the weekly executive report, I rebuilt it around that job: every number ties out to the report, each figure is computed once, and definitions and data dates are shown on screen.</p>
+
+  <div class="sections">
+
+    <!-- ===== 1. BEFORE AND AFTER ===== -->
+    <details class="sec" id="before-after" open>
+      <summary><span class="n">1</span><span class="st">Before and after<span class="ss">From four separate reports to one account view</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></summary>
+      <div class="sb">
+        <div class="tabs">
+          <div class="tablist"><button data-tab="before">Before</button><button data-tab="after">After</button></div>
+          <div data-panel="before">
+            <div class="branches">
+              <div class="branch"><b>Bookings and pipeline</b>Who bought what</div>
+              <div class="branch"><b>Product usage</b>Who actually uses it</div>
+              <div class="branch"><b>Retention</b>Recurring revenue and renewals</div>
+              <div class="branch"><b>Satisfaction</b>Survey scores</div>
+            </div>
+            <ul>
+              <li>No single report connected them.</li>
+              <li>Questions like “who bought it but doesn’t use it?” couldn’t be answered.</li>
+            </ul>
+          </div>
+          <div data-panel="after">
+            <ol class="flow">
+              <li>All four sources load once</li>
+              <li>Joined by customer ID</li>
+              <li>Filters redraw on the page, with no new query</li>
+              <li class="good">One account view and a weekly report tab</li>
+            </ol>
+            <ul>
+              <li>Insights no single report shows, such as accounts using the product without a booked package</li>
+              <li>Definitions and “data as of” dates on every tab</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <!-- ===== 2. DATA MODEL ===== -->
+    <details class="sec" id="data-model">
+      <summary><span class="n">2</span><span class="st">How the data joins<span class="ss">One account, four sources</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></summary>
+      <div class="sb">
+        <div class="branches">
+          <div class="branch"><b>Bookings</b>buys packages</div>
+          <div class="branch"><b>Usage events</b>generates</div>
+          <div class="branch"><b>Recurring revenue</b>renews</div>
+          <div class="branch"><b>Survey responses</b>answers</div>
+        </div>
+        <div class="down" aria-hidden="true">↓</div>
+        <div class="merge"><b>Account</b>, matched by customer ID only</div>
+        <p>Each source is queried on its own and joined on the page, so no query mixes two tables. All data loads once, and every filter and click redraws instantly.</p>
+      </div>
+    </details>
+
+    <!-- ===== 3. AUDIENCE ===== -->
+    <details class="sec" id="audience">
+      <summary><span class="n">3</span><span class="st">How the audience changed<span class="ss">From exploration to a weekly executive report</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></summary>
+      <div class="sb">
+        <div class="lanes">
+          <div class="lane"><h4>1 · Exploration</h4><p>Built with my manager’s free rein: show what Claude can do beyond a normal dashboard.</p></div>
+          <div class="lane"><h4>2 · Data-owner review</h4><p>Aligned with the official definitions and vocabulary set by the person who owns the data.</p></div>
+          <div class="lane mine"><h4>3 · Weekly executive report</h4><p>Rebuilt for a finance leader’s weekly report to the executive team and investors: exact tie-out, definitions on screen, data dates labelled.</p></div>
+        </div>
+        <p><b>Lesson:</b> the dashboard became far more valuable once it had a named user with a recurring decision, and that brought stricter standards with it.</p>
+      </div>
+    </details>
+
+    <!-- ===== 4. DASHBOARD TOUR ===== -->
+    <details class="sec" id="dashboard">
+      <summary><span class="n">4</span><span class="st">Dashboard tour<span class="ss">What each tab answers (no real data shown)</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></summary>
+      <div class="sb">
+        <div class="tabs">
+          <div class="tablist">
+            <button data-tab="t1">Accounts</button><button data-tab="t2">Adoption</button><button data-tab="t3">Pipeline and bookings</button><button data-tab="t4">Revenue and satisfaction</button><button data-tab="t5">Weekly report</button><button data-tab="t6">How it works</button>
+          </div>
+          <div data-panel="t1"><p class="q">“Who are our customers, and how is each one doing?”</p><p>Headline cards, a sortable and searchable account table, and an account profile that opens in place.</p></div>
+          <div data-panel="t2"><p class="q">“Are accounts actually using it?”</p><p>Usage events and users over time with period-over-period change, usage events per user, and accounts by number of users.</p></div>
+          <div data-panel="t3"><p class="q">“What has been sold, and what is coming?”</p><p>Bookings first, then pipeline by stage, bookings by official product line, booked vs pipeline over time, and a package breakdown.</p></div>
+          <div data-panel="t4"><p class="q">“Will they renew, and are they happy?”</p><p>Satisfaction scores, recurring revenue for completed months only, revenue renewing in the next 12 months, and a renewal calendar.</p></div>
+          <div data-panel="t5"><p class="q">“Do my report’s numbers match?”</p><p>Headline figures in the same order as the report, each with its definition and source, in a fixed scope.</p></div>
+          <div data-panel="t6"><p class="q">“What does this number mean?”</p><p>A glossary, the sources behind each tab, and a list of measures that aren’t available in the data yet.</p></div>
+        </div>
+      </div>
+    </details>
+
+    <!-- ===== 5. RULES ===== -->
+    <details class="sec" id="rules">
+      <summary><span class="n">5</span><span class="st">Keeping the numbers right<span class="ss">The rules behind an exact tie-out</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></summary>
+      <div class="sb">
+        <ol class="flow">
+          <li>Tie out to the report before changing anything</li>
+          <li>One number, one value: compute once, reuse everywhere</li>
+          <li>One rounding rule</li>
+          <li>“Data as of” on every tab</li>
+          <li class="good">Official definitions only, gaps stated</li>
+        </ol>
+        <ul>
+          <li><b>Never infer a dimension.</b> A customer type guessed from package names was replaced with the official product code, labelled precisely.</li>
+          <li><b>Point-in-time data is labelled.</b> The data keeps no pipeline history, so a figure pulled on another day can’t be reproduced. I labelled it and proposed a weekly saved snapshot.</li>
+          <li><b>Official words only.</b> “Usage events” and “users”, checked automatically so no old term remains.</li>
+        </ul>
+      </div>
+    </details>
+
+    <!-- ===== 6. TIMELINE ===== -->
+    <details class="sec" id="timeline">
+      <summary><span class="n">6</span><span class="st">Timeline<span class="ss">Discovery to hand-over</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></summary>
+      <div class="sb">
+        <!-- --t = total days shown (Oct 20 = day 0). Each row: --s = start day, --d = length. -->
+        <div class="gantt" style="--t:46">
+          <div class="g-row ms"><span class="g-label">Data discovery, design spec and version 1<small>Oct 20</small></span><div class="g-track"><span class="g-bar" style="--s:0;--d:0"></span></div></div>
+          <div class="g-row ms"><span class="g-label">Version 2 from a detailed feedback brief<small>Oct 23</small></span><div class="g-track"><span class="g-bar" style="--s:3;--d:0"></span></div></div>
+          <div class="g-row"><span class="g-label">About 10 rounds of user feedback<small>Oct 23 onward</small></span><div class="g-track"><span class="g-bar" style="--s:3;--d:14"></span></div></div>
+          <div class="g-row"><span class="g-label">Governance review by the data owner<small>Late Oct</small></span><div class="g-track"><span class="g-bar" style="--s:6;--d:4"></span></div></div>
+          <div class="g-row ms"><span class="g-label">Weekly report rebuild and tie-out<small>Oct 29</small></span><div class="g-track"><span class="g-bar" style="--s:9;--d:0"></span></div></div>
+          <div class="g-row ms"><span class="g-label">Test plan and context file for other AI agents<small>Nov 18</small></span><div class="g-track"><span class="g-bar" style="--s:29;--d:0"></span></div></div>
+          <div class="g-row ms"><span class="g-label">Usage-analytics follow-up<small>Dec 4</small></span><div class="g-track"><span class="g-bar" style="--s:45;--d:0"></span></div></div>
+          <div class="g-row axis"><span></span><div class="g-axis"><span>Oct 20</span><span>Nov 12</span><span>Dec 4</span></div></div>
+        </div>
+      </div>
+    </details>
+
+    <!-- ===== 7. MY ROLE ===== -->
+    <details class="sec" id="my-role">
+      <summary><span class="n">7</span><span class="st">My role<span class="ss">What I owned and who shaped it</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></summary>
+      <div class="sb two">
+        <div>
+          <h3>I owned</h3>
+          <ul>
+            <li>Data discovery across every reporting area</li>
+            <li>The design spec: audience, questions, metric definitions, layout</li>
+            <li>The dashboard, its queries and every release</li>
+            <li>Reconciling every headline figure with independent SQL</li>
+            <li>The test plan and a context file so other AI agents use the same rules</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Shaped by</h3>
+          <ul>
+            <li>My manager, who gave me room to explore</li>
+            <li>The data owner, who set the official definitions</li>
+            <li>The finance leader who uses it for the weekly report</li>
+          </ul>
+        </div>
+      </div>
+    </details>
+
+    <!-- ===== 8. TOOLS ===== -->
+    <details class="sec" id="tools">
+      <summary><span class="n">8</span><span class="st">Tools and stack<span class="ss">Data, build and testing</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></summary>
+      <div class="sb tbl-wrap">
+        <table class="tbl">
+          <tr><th>Area</th><th>Tools</th></tr>
+          <tr><td>Data</td><td>Snowflake, SQL, through an MCP connector</td></tr>
+          <tr><td>Build</td><td>Claude, Claude Artifacts (dashboard type), Claude Skills for the reporting rules</td></tr>
+          <tr><td>Spec</td><td>Claude Docs</td></tr>
+          <tr><td>Testing</td><td>Headless browser tests before every release, automated checks for banned terms and broken text</td></tr>
+        </table>
+      </div>
+    </details>
+
+    <!-- ===== 9. CHALLENGES ===== -->
+    <details class="sec" id="challenges">
+      <summary><span class="n">9</span><span class="st">Challenges, decisions, impact<span class="ss">Open one at a time</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></summary>
+      <div class="sb">
+        <details class="cdi"><summary>Different views showed numbers that seemed to conflict</summary>
+          <div class="cdi-body"><div><b>Decision</b>Reconcile each one with independent SQL and explain the gap on the page.</div><div class="imp"><b>Impact</b>Every headline number has a known reason, so the views can be trusted together.</div></div></details>
+        <details class="cdi"><summary>A customer type I had inferred wasn’t an official field</summary>
+          <div class="cdi-body"><div><b>Decision</b>Accept the data owner’s feedback, replace it with the official product code and state the gap.</div><div class="imp"><b>Impact</b>Nothing on the dashboard is guessed.</div></div></details>
+        <details class="cdi"><summary>My own usage segments clashed with definitions still being agreed</summary>
+          <div class="cdi-body"><div><b>Decision</b>Remove every custom segment and show raw counts until official definitions exist.</div><div class="imp"><b>Impact</b>No competing definitions in front of leadership.</div></div></details>
+        <details class="cdi"><summary>Pipeline couldn’t match a figure pulled on an earlier day</summary>
+          <div class="cdi-body"><div><b>Decision</b>Label it as point-in-time and propose a weekly saved snapshot.</div><div class="imp"><b>Impact</b>Ends the “why doesn’t it match?” question for the report owner.</div></div></details>
+        <details class="cdi"><summary>Drop-down menus showed broken text</summary>
+          <div class="cdi-body"><div><b>Decision</b>Find the root cause and fix every redraw with one safe helper, tested in a headless browser first.</div><div class="imp"><b>Impact</b>Fixed everywhere at once, before users saw it again.</div></div></details>
+        <details class="cdi"><summary>The page looked blank while loading</summary>
+          <div class="cdi-body"><div><b>Decision</b>Always draw the cards, with a loading shimmer and a plain-language status banner.</div><div class="imp"><b>Impact</b>Users can always tell whether data is loading, missing or failed.</div></div></details>
+      </div>
+    </details>
+
+    <!-- ===== 10. RESULTS ===== -->
+    <details class="sec" id="results">
+      <summary><span class="n">10</span><span class="st">Results<span class="ss">What changed, and what I’d do differently</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></summary>
+      <div class="sb">
+        <ul>
+          <li>A live, governed dashboard used to check a weekly executive and investor report, tied out exactly on booked accounts and bookings to date.</li>
+          <li>The first single account-level view of the product, joining four sources.</li>
+          <li>A documented list of data gaps for the BI team, so they know what to add next.</li>
+          <li>Reusable assets: a test plan, a context file for other AI agents and a build playbook.</li>
+          <li><b>Not yet measured:</b> time saved on weekly report prep.</li>
+        </ul>
+        <h3>What I’d do differently</h3>
+        <p>Talk to the data owner and find the official definitions first. It would have saved building custom segments that later had to be removed.</p>
+      </div>
+    </details>
+
+    <!-- ===== 11. WALK ME THROUGH IT ===== -->
+    <details class="sec" id="walk">
+      <summary><span class="n">11</span><span class="st">Walk me through it<span class="ss">Interview questions and where to look</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></summary>
+      <div class="sb tbl-wrap">
+        <table class="tbl walk">
+          <tr><th>If you’re asking…</th><th>Open</th></tr>
+          <tr><td>“How do you make sure numbers are right?”</td><td><a href="#rules">Keeping the numbers right</a></td></tr>
+          <tr><td>“Tell me about taking feedback.”</td><td><a href="#audience">How the audience changed</a></td></tr>
+          <tr><td>“How do you design a dashboard?”</td><td><a href="#dashboard">Dashboard tour</a></td></tr>
+          <tr><td>“Tell me about a mistake.”</td><td><a href="#challenges">Challenges, decisions, impact</a></td></tr>
+        </table>
+      </div>
+    </details>
+
+  </div>
+
+  <nav class="next" aria-label="More projects">
+    <a href="ai-build-sprint.html">← Previous: AI build sprint</a>
+    <a href="ai-tool-handoff.html">Next: AI tool inventory and handoff →</a>
+  </nav>
+
+  <footer>Written from my own project notes. All company figures, customer details, names and internal systems are left out on purpose. © 2026 Gabriele Usai</footer>
+</div>
+<script src="portfolio.js"></script>
+</body>
+</html>

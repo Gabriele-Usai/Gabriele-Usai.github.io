@@ -10,7 +10,7 @@ Rules for any AI agent working on this site (Gabriele-Usai.github.io), the perso
 - Exception: the header tagline (two lines: "AI Specialist Intern at IDC" / "Master's Graduate at Fordham University") was written by Gabriele and is approved. "Graduate" is capitalized.
 - Keep bullet wording as Gabriele wrote it. Fix only obvious typos and say what you fixed.
 - If the site and the resume disagree, tell Gabriele. Do not silently "fix" either one.
-- Sections, in order: Education (left column), Experience (right column), Projects. On phones they stack in that order.
+- Sections, in order: Education (left column), Experience (right column), Portfolio. On phones they stack in that order. The "See my projects on GitHub" button is a small button in the footer, lower left.
 
 ## Never publish
 
@@ -53,8 +53,9 @@ Rules for any AI agent working on this site (Gabriele-Usai.github.io), the perso
 - Colors: white `#FFFFFF`, ink `#0E1A2B`, navy accent `#2B4C9B`, plus grays derived from them. No other colors except inside the logos.
 - Typography: one family, DM Sans (loaded from Google Fonts). No decorative fonts.
 - Layout: photo and name top left with the two-line tagline; "Send message" then "LinkedIn" buttons top right. Education on the left, Experience on the right. Every role and school is a dropdown: the closed card shows logo, title, organization, dates, and location; opening it shows the bullets.
-- Projects: a single "See my projects on GitHub" button. No project cards.
-- Plain static HTML and CSS in one `index.html`. No frameworks or build steps unless Gabriele asks.
+- Portfolio (added Dec 2026 at Gabriele's request): the home page has one "Open portfolio" button under Education and Experience. It opens `portfolio/index.html`, which shows one folder card per project (six so far) with filter buttons. Each card opens that project's own page in `portfolio/`, built from the same dropdown sections (before/after, how it works, timeline, role, tools, challenges → decisions → impact, results, walk me through it). Diagrams are plain HTML and CSS (`portfolio/portfolio.css`); `portfolio/portfolio.js` handles tabs and "Expand all". No outside scripts.
+- Portfolio pages are public: sanitized content only. No colleague names (use senior roles), no company figures or thresholds, no internal system or data-source names, no customer details, no screenshots of internal tools.
+- Plain static HTML and CSS: `index.html` plus the case-study pages in `portfolio/`. No frameworks or build steps unless Gabriele asks.
 - Must work on phones (no horizontal scroll) and be accessible: semantic HTML, alt text, visible focus states, enough contrast.
 - Link previews: keep `og:description` and the meta description in sync with the header tagline.
 - Writing: plain language, no buzzwords, no exaggeration. Keep text light.
